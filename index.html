@@ -97,7 +97,7 @@
   .note{position:relative;padding:calc(var(--pt,50px) + 16px) 34px 32px;cursor:pointer;color:var(--ink);transition:transform .15s;min-height:300px;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;background:none;font:inherit;transform:rotate(var(--rot,0deg))}
   .note:hover{transform:translateY(-4px) rotate(0)!important}
   .note>*{flex-shrink:0}
-  .photo{height:150px;border:1.5px solid var(--ink);border-radius:6px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+  .photo{height:150px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
   .photo img{width:100%;height:100%;object-fit:cover}
   .note h3{font-size:1.1rem;line-height:1.25}
   .note .meta{font-size:.84rem;color:var(--ink-soft);font-weight:600}
@@ -240,12 +240,10 @@
     border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
   .note>*:not(.fav),.adnote>*{position:relative;z-index:1}
   .fav{z-index:2}
-  .s1{--bi:url("assets/ui/note-1.webp");--sl:123 22 22 124;--bw:96px 17px 17px 97px;--pt:104px;--rot:-1.4deg}
   .s2{--bi:url("assets/ui/note-2.webp");--sl:93 22 22 22;--bw:73px 17px 17px 17px;--pt:81px;--rot:1.2deg}
   .s3{--bi:url("assets/ui/note-3.webp");--sl:106 22 22 22;--bw:83px 17px 17px 17px;--pt:91px;--rot:-0.6deg}
   .s4{--bi:url("assets/ui/note-4.webp");--sl:103 125 22 122;--bw:80px 98px 17px 95px;--pt:88px;--rot:1.6deg}
   .s5{--bi:url("assets/ui/note-5.webp");--sl:53 22 22 22;--bw:41px 17px 17px 17px;--pt:49px;--rot:-1deg}
-  .s6{--bi:url("assets/ui/note-6.webp");--sl:127 128 22 22;--bw:99px 100px 17px 17px;--pt:107px;--rot:0.8deg}
   .s7{--bi:url("assets/ui/note-7.webp");--sl:109 22 22 22;--bw:85px 17px 17px 17px;--pt:93px;--rot:-1.2deg}
   .s8{--bi:url("assets/ui/note-8.webp");--sl:116 22 22 22;--bw:90px 17px 17px 17px;--pt:98px;--rot:1deg}
   .s9{--bi:url("assets/ui/note-9.webp");--sl:70 22 22 22;--bw:55px 17px 17px 17px;--pt:63px;--rot:-0.4deg}
@@ -271,7 +269,7 @@
   #sheet .pbox h3::before{display:none}
   /* contur subțire pentru poze */
   .frame{position:relative;width:min(100%,400px);margin:10px 0 4px}
-  .frame .hero,.frame div.hero.pic{width:100%;margin:0;border:1.5px solid var(--ink);border-radius:6px}
+  .frame .hero,.frame div.hero.pic{width:100%;margin:0;border:2px solid #fff;box-shadow:0 1px 6px rgba(60,35,15,.3);border-radius:6px}
 </style>
 </head>
 <body>
@@ -642,11 +640,12 @@ function badgesFor(r){
   return b.join("");
 }
 const picHtml = r => r.pic && window.ART && r.pic.every(n => ART[n]) ? `<div class="pic">${r.pic.map((n,i) => `<img class="${["h","g1","g2"][i]}" alt="" src="${ART[n].u}">`).join("")}</div>` : "";
+const NOTE_STYLES = [2, 3, 4, 5, 7, 8, 9];   // modelele de notițe folosite (note-N.webp)
 function note(x, sel, idx){
   const r = x.r, a = x.a, fav = favs.has(r.id);
   const match = !sel ? "" : (a.missing.length === 0 ? `<span class="b ok">✓ Ai tot ce îți trebuie</span>` : `<span class="b part">${a.have.length} din ${a.needed.length} ingrediente</span>`);
   const photo = r.image ? `<img src="${esc(photoSrc(r.image))}" data-fb="${esc(r.image)}" alt="" loading="lazy">` : (picHtml(r) || emojiFor(r));
-  return `<article class="note s${idx % 9 + 1}" data-id="${r.id}" tabindex="0" role="button" aria-label="Deschide rețeta ${esc(RN(r))}">
+  return `<article class="note s${NOTE_STYLES[idx % NOTE_STYLES.length]}" data-id="${r.id}" tabindex="0" role="button" aria-label="Deschide rețeta ${esc(RN(r))}">
     <button class="fav" data-fav="${r.id}" aria-label="${fav ? "Scoate de la favorite" : "Adaugă la favorite (Premium)"}" aria-pressed="${fav}">${fav ? "★" : "☆"}</button>
     <div class="photo">${photo}</div>
     <h3>${esc(RN(r))}</h3>
@@ -668,7 +667,7 @@ const PH_TEXTS = [
 ];
 function phHtml(m){
   const k = m % PH_TEXTS.length, t = PH_TEXTS[k];
-  return `<button type="button" class="note ph s${(m * 2 + 4) % 9 + 1}" data-unlock="${esc(TT(t[2], t[3]))}"><span>${esc(TT(t[0], t[1]))}</span></button>`;
+  return `<button type="button" class="note ph s${NOTE_STYLES[(m * 2 + 3) % NOTE_STYLES.length]}" data-unlock="${esc(TT(t[2], t[3]))}"><span>${esc(TT(t[0], t[1]))}</span></button>`;
 }
 // câte coloane are acum grila de rețete
 function gridCols(){
