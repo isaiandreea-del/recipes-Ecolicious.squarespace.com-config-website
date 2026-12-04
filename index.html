@@ -92,12 +92,12 @@
   .meta-line{color:#fff3df;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);margin:0 4px 14px}
 
   /* ---------- sticky-note grid ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:34px 26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:6px 2px}
   .group-title{grid-column:1/-1;color:#fff3df;font-size:1.3rem;text-shadow:0 2px 4px rgba(0,0,0,.6);margin-top:6px}
-  .note{position:relative;padding:calc(var(--pt,50px) + 16px) 34px 32px;cursor:pointer;color:var(--ink);transition:transform .15s;min-height:300px;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;background:none;font:inherit;transform:rotate(var(--rot,0deg))}
+  .note{position:relative;padding:calc(var(--pt,50px) + 10px) 30px 28px;cursor:pointer;color:var(--ink);transition:transform .15s;min-height:250px;display:flex;flex-direction:column;gap:5px;text-align:left;border:0;background:none;font:inherit;transform:rotate(var(--rot,0deg))}
   .note:hover{transform:translateY(-4px) rotate(0)!important}
   .note>*{flex-shrink:0}
-  .photo{height:150px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+  .photo{height:118px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
   .photo img{width:100%;height:100%;object-fit:cover}
   .note h3{font-size:1.1rem;line-height:1.25}
   .note .meta{font-size:.84rem;color:var(--ink-soft);font-weight:600}
@@ -240,16 +240,16 @@
     border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
   .note>*:not(.fav),.adnote>*{position:relative;z-index:1}
   .fav{z-index:2}
-  .s2{--bi:url("assets/ui/parch-2.webp");--sl:177 61 62 61;--bw:88px 30px 31px 30px;--pt:96px;--rot:1.2deg}
-  .s3{--bi:url("assets/ui/parch-3.webp");--sl:117 62 62 60;--bw:58px 31px 31px 30px;--pt:66px;--rot:-0.6deg}
-  .s4{--bi:url("assets/ui/parch-4.webp");--sl:190 61 63 60;--bw:95px 30px 32px 30px;--pt:103px;--rot:1.6deg}
-  .s5{--bi:url("assets/ui/parch-5.webp");--sl:199 223 62 207;--bw:100px 112px 31px 104px;--pt:108px;--rot:-1deg}
-  .s7{--bi:url("assets/ui/parch-7.webp");--sl:141 61 62 61;--bw:70px 30px 31px 30px;--pt:78px;--rot:-1.2deg}
-  .s8{--bi:url("assets/ui/parch-8.webp");--sl:218 61 60 60;--bw:109px 30px 30px 30px;--pt:117px;--rot:1deg}
-  .s9{--bi:url("assets/ui/parch-9.webp");--sl:211 62 60 60;--bw:106px 31px 30px 30px;--pt:114px;--rot:-0.4deg}
-  .adnote{background:none;border-radius:0;box-shadow:none;padding:calc(var(--pt,50px) + 16px) 34px 32px;transform:rotate(var(--rot,0deg))}
+  .s2{--bi:url("assets/ui/parch-2.webp");--sl:177 61 62 61;--bw:71px 24px 25px 24px;--pt:77px;--rot:1.2deg}
+  .s3{--bi:url("assets/ui/parch-3.webp");--sl:117 62 62 60;--bw:47px 25px 25px 24px;--pt:53px;--rot:-0.6deg}
+  .s4{--bi:url("assets/ui/parch-4.webp");--sl:190 61 63 60;--bw:76px 24px 25px 24px;--pt:82px;--rot:1.6deg}
+  .s5{--bi:url("assets/ui/parch-5.webp");--sl:199 223 62 207;--bw:80px 89px 25px 83px;--pt:86px;--rot:-1deg}
+  .s7{--bi:url("assets/ui/parch-7.webp");--sl:141 61 62 61;--bw:56px 24px 25px 24px;--pt:62px;--rot:-1.2deg}
+  .s8{--bi:url("assets/ui/parch-8.webp");--sl:218 61 60 60;--bw:87px 24px 24px 24px;--pt:93px;--rot:1deg}
+  .s9{--bi:url("assets/ui/parch-9.webp");--sl:211 62 60 60;--bw:84px 25px 24px 24px;--pt:90px;--rot:-0.4deg}
+  .adnote{background:none;border-radius:0;box-shadow:none;padding:calc(var(--pt,50px) + 10px) 30px 28px;transform:rotate(var(--rot,0deg))}
   /* notița „Premium” pentru cei fără abonament: doar imaginea + textul din mijloc */
-  .ph{align-items:center;justify-content:center;text-align:center;min-height:250px;font-weight:700;font-size:1.28rem;line-height:1.32;padding:calc(var(--pt,50px) + 8px) 38px 34px}
+  .ph{align-items:center;justify-content:center;text-align:center;min-height:210px;font-weight:700;font-size:1.1rem;line-height:1.32;padding:calc(var(--pt,50px) + 6px) 32px 30px}
   .ph span{display:block;max-width:15em}
   .ph:hover span{color:var(--orange-dk)}
   /* tabla nouă (clipboard) */
