@@ -43,9 +43,9 @@
   @media(max-width:960px){main{grid-template-columns:1fr;gap:56px}}
 
   /* ---------- clipboard ---------- */
-  .clipboard{position:relative;margin-top:99px}
-  .chin{position:absolute;right:6px;top:auto;bottom:calc(100% - 60px);width:124px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
-  .cb-board{position:relative;z-index:2;background:none;border-radius:0;padding:118px 26px 61px 26px;box-shadow:none}
+  .clipboard{position:relative;margin-top:96px}
+  .chin{position:absolute;right:6px;top:auto;bottom:calc(100% - 46px);width:124px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
+  .cb-board{position:relative;z-index:2;background:none;border-radius:0;padding:134px 32px 59px 30px;box-shadow:none}
   .cb-clip{display:none}
   .cb-paper{background:transparent;border-radius:0;padding:26px 22px 16px;box-shadow:none;max-height:max(440px,calc(100vh - 250px));overflow:auto;position:relative;z-index:1}
   @media(max-width:960px){.cb-paper{max-height:none}}
@@ -237,23 +237,23 @@
   /* ===== v3: sticky-note imagini, tablă nouă, separatoare, rame foto ===== */
   /* notițele sunt desenate cu imaginile din assets/ui (sticky-1…9); colțurile/bandă adezivă rămân nedeformate */
   .note::before,.adnote::before,.cb-board::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-style:solid;border-color:transparent;
-    border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+    border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
   .note>*:not(.fav),.adnote>*{position:relative;z-index:1}
   .fav{z-index:2}
-  .s2{--bi:url("assets/ui/note-2.webp");--sl:93 22 22 22;--bw:73px 17px 17px 17px;--pt:81px;--rot:1.2deg}
-  .s3{--bi:url("assets/ui/note-3.webp");--sl:106 22 22 22;--bw:83px 17px 17px 17px;--pt:91px;--rot:-0.6deg}
-  .s4{--bi:url("assets/ui/note-4.webp");--sl:103 125 22 122;--bw:80px 98px 17px 95px;--pt:88px;--rot:1.6deg}
-  .s5{--bi:url("assets/ui/note-5.webp");--sl:53 22 22 22;--bw:41px 17px 17px 17px;--pt:49px;--rot:-1deg}
-  .s7{--bi:url("assets/ui/note-7.webp");--sl:109 22 22 22;--bw:85px 17px 17px 17px;--pt:93px;--rot:-1.2deg}
-  .s8{--bi:url("assets/ui/note-8.webp");--sl:116 22 22 22;--bw:90px 17px 17px 17px;--pt:98px;--rot:1deg}
-  .s9{--bi:url("assets/ui/note-9.webp");--sl:70 22 22 22;--bw:55px 17px 17px 17px;--pt:63px;--rot:-0.4deg}
+  .s2{--bi:url("assets/ui/parch-2.webp");--sl:177 61 62 61;--bw:88px 30px 31px 30px;--pt:96px;--rot:1.2deg}
+  .s3{--bi:url("assets/ui/parch-3.webp");--sl:117 62 62 60;--bw:58px 31px 31px 30px;--pt:66px;--rot:-0.6deg}
+  .s4{--bi:url("assets/ui/parch-4.webp");--sl:190 61 63 60;--bw:95px 30px 32px 30px;--pt:103px;--rot:1.6deg}
+  .s5{--bi:url("assets/ui/parch-5.webp");--sl:199 223 62 207;--bw:100px 112px 31px 104px;--pt:108px;--rot:-1deg}
+  .s7{--bi:url("assets/ui/parch-7.webp");--sl:141 61 62 61;--bw:70px 30px 31px 30px;--pt:78px;--rot:-1.2deg}
+  .s8{--bi:url("assets/ui/parch-8.webp");--sl:218 61 60 60;--bw:109px 30px 30px 30px;--pt:117px;--rot:1deg}
+  .s9{--bi:url("assets/ui/parch-9.webp");--sl:211 62 60 60;--bw:106px 31px 30px 30px;--pt:114px;--rot:-0.4deg}
   .adnote{background:none;border-radius:0;box-shadow:none;padding:calc(var(--pt,50px) + 16px) 34px 32px;transform:rotate(var(--rot,0deg))}
   /* notița „Premium” pentru cei fără abonament: doar imaginea + textul din mijloc */
   .ph{align-items:center;justify-content:center;text-align:center;min-height:250px;font-weight:700;font-size:1.28rem;line-height:1.32;padding:calc(var(--pt,50px) + 8px) 38px 34px}
   .ph span{display:block;max-width:15em}
   .ph:hover span{color:var(--orange-dk)}
   /* tabla nouă (clipboard) */
-  .cb-board::before{--bi:url("assets/ui/clipboard.webp");--sl:182 62 94 58;--bw:118px 26px 61px 26px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+  .cb-board::before{--bi:url("assets/ui/parch-board.webp");--sl:334 129 146 114;--bw:134px 32px 59px 30px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
   @media(max-width:960px){.clipboard{width:100%;max-width:500px;margin-left:auto;margin-right:auto}}
   /* separatoare pe fundal închis (se fac albe) */
   .group-title::after{content:"";display:block;height:34px;margin-top:6px;background:url("assets/ui/divider-5.png") left center/auto 100% no-repeat;filter:invert(1) drop-shadow(0 1px 2px rgba(0,0,0,.5));opacity:.9}
@@ -851,9 +851,9 @@ function adCardHtml(){
   if(isPremium) return "";
   const c = ADS && ADS.enabled && ADS.card;
   if(!c && !adDemo()) return "";
-  if(!c) return `<aside class="adnote s5"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
+  if(!c) return `<aside class="adnote s3"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
   const inner = `<span class="ad-label">Publicitate</span>${c.image ? `<img src="${esc(photoSrc(c.image))}" data-fb="${esc(c.image)}" alt="${esc(c.title||"")}" loading="lazy">` : ""}${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}`;
-  return c.link ? `<a class="adnote s5" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote s5">${inner}</aside>`;
+  return c.link ? `<a class="adnote s3" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote s3">${inner}</aside>`;
 }
 function renderAds(){
   const el = $("#adBanner"); if(!el) return;
