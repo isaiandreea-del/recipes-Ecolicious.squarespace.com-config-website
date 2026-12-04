@@ -97,7 +97,7 @@
   .note{position:relative;padding:calc(var(--pt,50px) + 10px) 30px 28px;cursor:pointer;color:var(--ink);transition:transform .15s;min-height:250px;display:flex;flex-direction:column;gap:5px;text-align:left;border:0;background:none;font:inherit;transform:rotate(var(--rot,0deg))}
   .note:hover{transform:translateY(-4px) rotate(0)!important}
   .note>*{flex-shrink:0}
-  .photo{height:118px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+  .photo{height:118px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px 9px 7px 10px / 9px 6px 10px 7px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
   .photo img{width:100%;height:100%;object-fit:cover}
   .note h3{font-size:1.1rem;line-height:1.25}
   .note .meta{font-size:.84rem;color:var(--ink-soft);font-weight:600}
@@ -240,13 +240,13 @@
     border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
   .note>*:not(.fav),.adnote>*{position:relative;z-index:1}
   .fav{z-index:2}
-  .s2{--bi:url("assets/ui/parch-2.webp");--sl:177 61 62 61;--bw:71px 24px 25px 24px;--pt:77px;--rot:1.2deg}
-  .s3{--bi:url("assets/ui/parch-3.webp");--sl:117 62 62 60;--bw:47px 25px 25px 24px;--pt:53px;--rot:-0.6deg}
-  .s4{--bi:url("assets/ui/parch-4.webp");--sl:190 61 63 60;--bw:76px 24px 25px 24px;--pt:82px;--rot:1.6deg}
-  .s5{--bi:url("assets/ui/parch-5.webp");--sl:199 223 62 207;--bw:80px 89px 25px 83px;--pt:86px;--rot:-1deg}
-  .s7{--bi:url("assets/ui/parch-7.webp");--sl:141 61 62 61;--bw:56px 24px 25px 24px;--pt:62px;--rot:-1.2deg}
-  .s8{--bi:url("assets/ui/parch-8.webp");--sl:218 61 60 60;--bw:87px 24px 24px 24px;--pt:93px;--rot:1deg}
-  .s9{--bi:url("assets/ui/parch-9.webp");--sl:211 62 60 60;--bw:84px 25px 24px 24px;--pt:90px;--rot:-0.4deg}
+  .s1{--bi:url("assets/ui/paper-1.webp");--sl:187 84 84 196;--bw:75px 34px 34px 78px;--pt:79px;--rot:-1.2deg}
+  .s2{--bi:url("assets/ui/paper-2.webp");--sl:129 84 84 84;--bw:52px 34px 34px 34px;--pt:56px;--rot:1.4deg}
+  .s3{--bi:url("assets/ui/paper-3.webp");--sl:148 84 84 84;--bw:59px 34px 34px 34px;--pt:63px;--rot:-0.8deg}
+  .s4{--bi:url("assets/ui/paper-4.webp");--sl:166 204 84 208;--bw:66px 82px 34px 83px;--pt:70px;--rot:1.2deg}
+  .s5{--bi:url("assets/ui/paper-5.webp");--sl:134 84 84 84;--bw:54px 34px 34px 34px;--pt:58px;--rot:-1.4deg}
+  .s6{--bi:url("assets/ui/paper-6.webp");--sl:134 84 84 84;--bw:54px 34px 34px 34px;--pt:58px;--rot:0.8deg}
+  .s7{--bi:url("assets/ui/paper-7.webp");--sl:148 84 84 84;--bw:59px 34px 34px 34px;--pt:63px;--rot:-0.6deg}
   .adnote{background:none;border-radius:0;box-shadow:none;padding:calc(var(--pt,50px) + 10px) 30px 28px;transform:rotate(var(--rot,0deg))}
   /* notița „Premium” pentru cei fără abonament: doar imaginea + textul din mijloc */
   .ph{align-items:center;justify-content:center;text-align:center;min-height:210px;font-weight:700;font-size:1.1rem;line-height:1.32;padding:calc(var(--pt,50px) + 6px) 32px 30px}
@@ -269,7 +269,7 @@
   #sheet .pbox h3::before{display:none}
   /* contur subțire pentru poze */
   .frame{position:relative;width:min(100%,400px);margin:10px 0 4px}
-  .frame .hero,.frame div.hero.pic{width:100%;margin:0;border:2px solid #fff;box-shadow:0 1px 6px rgba(60,35,15,.3);border-radius:6px}
+  .frame .hero,.frame div.hero.pic{width:100%;margin:0;border:2px solid #fff;box-shadow:0 1px 6px rgba(60,35,15,.3);border-radius:6px 9px 7px 10px / 9px 6px 10px 7px}
 </style>
 </head>
 <body>
@@ -640,7 +640,7 @@ function badgesFor(r){
   return b.join("");
 }
 const picHtml = r => r.pic && window.ART && r.pic.every(n => ART[n]) ? `<div class="pic">${r.pic.map((n,i) => `<img class="${["h","g1","g2"][i]}" alt="" src="${ART[n].u}">`).join("")}</div>` : "";
-const NOTE_STYLES = [2, 3, 4, 5, 7, 8, 9];   // modelele de notițe folosite (note-N.webp)
+const NOTE_STYLES = [1, 2, 3, 4, 5, 6, 7];   // modelele de notițe folosite (note-N.webp)
 function note(x, sel, idx){
   const r = x.r, a = x.a, fav = favs.has(r.id);
   const match = !sel ? "" : (a.missing.length === 0 ? `<span class="b ok">✓ Ai tot ce îți trebuie</span>` : `<span class="b part">${a.have.length} din ${a.needed.length} ingrediente</span>`);
@@ -851,9 +851,9 @@ function adCardHtml(){
   if(isPremium) return "";
   const c = ADS && ADS.enabled && ADS.card;
   if(!c && !adDemo()) return "";
-  if(!c) return `<aside class="adnote s3"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
+  if(!c) return `<aside class="adnote s6"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
   const inner = `<span class="ad-label">Publicitate</span>${c.image ? `<img src="${esc(photoSrc(c.image))}" data-fb="${esc(c.image)}" alt="${esc(c.title||"")}" loading="lazy">` : ""}${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}`;
-  return c.link ? `<a class="adnote s3" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote s3">${inner}</aside>`;
+  return c.link ? `<a class="adnote s6" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote s6">${inner}</aside>`;
 }
 function renderAds(){
   const el = $("#adBanner"); if(!el) return;
