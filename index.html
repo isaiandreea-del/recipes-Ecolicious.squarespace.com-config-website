@@ -39,15 +39,15 @@
   .pill[hidden]{display:none}
 
   /* ---------- layout ---------- */
-  main{max-width:1500px;margin:0 auto;padding:30px 22px 80px;display:grid;grid-template-columns:480px 1fr;gap:34px;align-items:start}
+  main{max-width:1500px;margin:0 auto;padding:30px 22px 80px;display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:start}
   @media(max-width:960px){main{grid-template-columns:1fr;gap:56px}}
 
   /* ---------- clipboard ---------- */
-  .clipboard{position:relative;margin-top:96px}
-  .chin{position:absolute;right:6px;top:auto;bottom:calc(100% - 46px);width:124px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
-  .cb-board{position:relative;z-index:2;background:none;border-radius:0;padding:134px 32px 59px 30px;box-shadow:none}
-  .cb-clip{display:none}
-  .cb-paper{background:transparent;border-radius:0;padding:26px 22px 16px;box-shadow:none;max-height:max(440px,calc(100vh - 250px));overflow:auto;position:relative;z-index:1}
+  .clipboard{position:relative;margin-top:150px}
+  .chin{position:absolute;right:-6px;top:-142px;width:128px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
+  .cb-board{position:relative;z-index:2;background:linear-gradient(135deg,#d6a86f,#bf8f56);border-radius:16px;padding:58px 18px 22px;box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,235,200,.25)}
+  .cb-clip{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:140px;height:66px;z-index:4}
+  .cb-paper{background:var(--paper);border-radius:4px;padding:18px 16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-height:calc(100vh - 180px);overflow:auto;position:relative}
   @media(max-width:960px){.cb-paper{max-height:none}}
   .cb-paper h2{font-size:1.9rem;letter-spacing:.01em;margin-bottom:8px}
   .cb-paper input[type=search]{width:100%;padding:10px 14px;border:2px solid var(--ink);border-radius:12px 8px 14px 9px;background:#fff}
@@ -92,12 +92,19 @@
   .meta-line{color:#fff3df;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);margin:0 4px 14px}
 
   /* ---------- sticky-note grid ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:8px 4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:34px 26px}
   .group-title{grid-column:1/-1;color:#fff3df;font-size:1.3rem;text-shadow:0 2px 4px rgba(0,0,0,.6);margin-top:6px}
-  .note{position:relative;padding:calc(var(--pt,50px) + 10px) 30px 28px;cursor:pointer;color:var(--ink);transition:transform .15s;min-height:280px;display:flex;flex-direction:column;gap:5px;text-align:left;border:0;background:none;font:inherit;transform:rotate(var(--rot,0deg))}
+  .note{position:relative;padding:22px 16px 16px;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:0 8px 16px rgba(0,0,0,.4);min-height:290px;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;font:inherit}
   .note:hover{transform:translateY(-4px) rotate(0)!important}
   .note>*{flex-shrink:0}
-  .photo{height:136px;border:2px solid #fff;box-shadow:0 1px 5px rgba(60,35,15,.3);border-radius:6px 9px 7px 10px / 9px 6px 10px 7px;background:#fff8e4;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+  .note .tape{position:absolute;top:-12px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(240,214,130,.88);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .n0{background:linear-gradient(#f7e093,#f3d776);transform:rotate(-1.4deg)}
+  .n1{background:#e9e4d4;border-radius:22px;transform:rotate(1.2deg)}
+  .n2{background:#f5dc84;transform:rotate(-.6deg);clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 2%,30% 0,38% 2%,47% 0,55% 2%,64% 0,72% 2%,81% 0,90% 2%,100% 0,100% 97%,95% 100%,88% 98%,80% 100%,71% 98%,62% 100%,53% 98%,44% 100%,35% 98%,25% 100%,16% 98%,8% 100%,0 98%)}
+  .n3{background:repeating-linear-gradient(#f5e4a0 0 25px,#e5cc7e 25px 26px);transform:rotate(1.6deg);border-left:10px dotted #d8bb66}
+  .n4{background:#f6dd8c;transform:rotate(-1deg);box-shadow:8px 8px 0 #cf9d6a,0 8px 16px rgba(0,0,0,.4)}
+  .n5{background:#e6d9a2;transform:rotate(.8deg)}
+  .photo{height:130px;border-radius:10px;background:#fff8e4;border:2px solid rgba(58,42,32,.15);display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
   .photo img{width:100%;height:100%;object-fit:cover}
   .note h3{font-size:1.1rem;line-height:1.25}
   .note .meta{font-size:.84rem;color:var(--ink-soft);font-weight:600}
@@ -175,7 +182,7 @@
   .jump{position:fixed;left:14px;bottom:18px;z-index:20;display:none}
   @media(max-width:960px){.jump{display:inline-flex}}
   footer{max-width:1100px;margin:0 auto;padding:0 22px 40px;color:#fff1da;font-size:.82rem;text-shadow:0 1px 3px rgba(0,0,0,.7);text-align:center}
-  @media(max-width:600px){header.top{padding:12px 14px 0}.brand img{height:44px}.pill{padding:8px 14px;font-size:.9rem}main{padding:26px 14px 90px}.sheet{padding:30px 16px 22px}.chin{width:100px;right:4px}.clipboard{margin-top:84px}}
+  @media(max-width:600px){header.top{padding:12px 14px 0}.brand img{height:44px}.pill{padding:8px 14px;font-size:.9rem}main{padding:26px 14px 90px}.sheet{padding:30px 16px 22px}.chin{width:100px;right:-2px;top:-110px}.clipboard{margin-top:118px}}
 
   /* ===== antet nou (meniu) + hero + ilustrații ===== */
   header.top{display:flex;align-items:center;gap:18px;justify-content:flex-start;padding:12px 26px 0;max-width:1500px;margin:0 auto;position:relative;z-index:30}
@@ -234,42 +241,6 @@
   .ad-banner img{max-width:100%;height:auto;border-radius:8px;display:block;margin:4px auto 0;max-height:90px;object-fit:contain}
   .ad-banner a{color:var(--ink)}
   .ad-demo{display:flex;align-items:center;justify-content:center;min-height:70px;border:2px dashed var(--ink-soft);border-radius:8px;color:var(--ink-soft);font-weight:700}
-  /* ===== v3: sticky-note imagini, tablă nouă, separatoare, rame foto ===== */
-  /* notițele sunt desenate cu imaginile din assets/ui (sticky-1…9); colțurile/bandă adezivă rămân nedeformate */
-  .note::before,.adnote::before,.cb-board::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-style:solid;border-color:transparent;
-    border-width:var(--bw);border-image:var(--bi) var(--sl) fill / var(--bw) stretch;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
-  .note>*:not(.fav),.adnote>*{position:relative;z-index:1}
-  .fav{z-index:2}
-  .s1{--bi:url("assets/ui/pal-1.webp");--sl:187 84 84 196;--bw:86px 39px 39px 90px;--pt:90px;--rot:-1.2deg}
-  .s2{--bi:url("assets/ui/pal-2.webp");--sl:129 84 84 84;--bw:59px 39px 39px 39px;--pt:63px;--rot:1.4deg}
-  .s3{--bi:url("assets/ui/pal-3.webp");--sl:148 84 84 84;--bw:68px 39px 39px 39px;--pt:72px;--rot:-0.8deg}
-  .s4{--bi:url("assets/ui/pal-4.webp");--sl:166 204 84 208;--bw:76px 94px 39px 96px;--pt:80px;--rot:1.2deg}
-  .s5{--bi:url("assets/ui/pal-5.webp");--sl:134 84 84 84;--bw:62px 39px 39px 39px;--pt:66px;--rot:-1.4deg}
-  .s6{--bi:url("assets/ui/pal-6.webp");--sl:134 84 84 84;--bw:62px 39px 39px 39px;--pt:66px;--rot:0.8deg}
-  .s7{--bi:url("assets/ui/pal-7.webp");--sl:148 84 84 84;--bw:68px 39px 39px 39px;--pt:72px;--rot:-0.6deg}
-  .adnote{background:none;border-radius:0;box-shadow:none;padding:calc(var(--pt,50px) + 10px) 30px 28px;transform:rotate(var(--rot,0deg))}
-  /* notița „Premium” pentru cei fără abonament: doar imaginea + textul din mijloc */
-  .ph{align-items:center;justify-content:center;text-align:center;min-height:240px;font-weight:700;font-size:1.2rem;line-height:1.32;padding:calc(var(--pt,50px) + 6px) 32px 30px}
-  .ph span{display:block;max-width:15em}
-  .ph:hover span{color:var(--orange-dk)}
-  /* tabla nouă (clipboard) */
-  .cb-board::before{--bi:url("assets/ui/parch-board.webp");--sl:334 129 146 114;--bw:134px 32px 59px 30px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-  @media(max-width:960px){.clipboard{width:100%;max-width:500px;margin-left:auto;margin-right:auto}}
-  /* separatoare pe fundal închis (se fac albe) */
-  .group-title::after{content:"";display:block;height:34px;margin-top:6px;background:url("assets/ui/divider-5.png") left center/auto 100% no-repeat;filter:invert(1) drop-shadow(0 1px 2px rgba(0,0,0,.5));opacity:.9}
-  .dv-end{display:block;width:min(100%,520px);height:74px;object-fit:contain;margin:30px auto 0;filter:invert(1) drop-shadow(0 2px 3px rgba(0,0,0,.5));opacity:.9;pointer-events:none}
-  footer::before{content:"";display:block;height:46px;margin:0 auto 12px;background:url("assets/ui/divider-9.png") center/contain no-repeat;filter:invert(1);opacity:.85}
-  /* separatoare în fișa rețetei */
-  #sheet h3{margin-top:12px}
-  #sheet h3::before{content:"";display:block;height:38px;margin-bottom:4px;background:center/contain no-repeat;opacity:.75}
-  #sheet .two-col>div:first-child h3::before{background-image:url("assets/ui/divider-4.png")}
-  #sheet .two-col>div:last-child h3::before{background-image:url("assets/ui/divider-10.png")}
-  #sheet>h3::before{background-image:url("assets/ui/divider-7.png")}
-  #sheet .pbox h3{margin-top:0}
-  #sheet .pbox h3::before{display:none}
-  /* contur subțire pentru poze */
-  .frame{position:relative;width:min(100%,400px);margin:10px 0 4px}
-  .frame .hero,.frame div.hero.pic{width:100%;margin:0;border:2px solid #fff;box-shadow:0 1px 6px rgba(60,35,15,.3);border-radius:6px 9px 7px 10px / 9px 6px 10px 7px}
 </style>
 </head>
 <body>
@@ -371,7 +342,6 @@
     <p class="meta-line" id="resultCount"></p>
     <p class="banner" id="pendingHint" hidden>👆 Ai ales ingrediente. Apasă „Găsește rețete” (în clipboard) ca să vezi ce poți găti.</p>
     <div class="grid" id="results"></div>
-    <img class="dv-end" src="assets/ui/divider-3.png" alt="" aria-hidden="true">
     <aside class="ad-banner" id="adBanner" hidden></aside>
   </section>
 </main>
@@ -450,13 +420,6 @@ const FREE_TRIES = 3;      // câte căutări cu ingrediente pe zi primesc cei f
 const $ = s => document.querySelector(s);
 const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* =====================  FOTOGRAFII: folderul „photos”  ===================== */
-// Pozele rețetelor / ingredientelor / reclamelor se pun în folderul de mai jos.
-// În photos.json și ingredient-photos.json poți scrie doar numele fișierului (ex. "12.jpg") – site-ul îl caută în folder.
-// Dacă fișierul nu e în folder, îl caută și în rădăcina site-ului (deci pozele puse mai demult merg în continuare).
-const PHOTO_DIR = "photos/";
-const photoSrc = p => !p ? "" : ((/^(https?:|data:|blob:|\/)/i.test(p) || p.startsWith(PHOTO_DIR) || p.startsWith("assets/")) ? p : PHOTO_DIR + p);
-document.addEventListener("error", e => { const t = e.target; if(t && t.tagName === "IMG" && t.dataset && t.dataset.fb && !t.dataset.tried){ t.dataset.tried = "1"; t.src = t.dataset.fb; } }, true);
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -545,7 +508,7 @@ function buildIngredients(filter=""){
     const open = f ? true : (el.dataset.open ? el.dataset.open.split("|").includes(String(ci)) : (ci < 2 && innerWidth > 960));
     return `<details class="cat" data-ci="${ci}" ${open ? "open":""}>
       <summary>${CAT_ICON[cat] ? `<span class="ci" aria-hidden="true">${CAT_ICON[cat]}</span>` : ""}<span>${esc(L(cat))}</span><span class="count" ${n ? "" : "hidden"}>${n}</span></summary>
-      <div class="chips">${shown.map(i => `<label class="chip ${STAPLES.has(i)?"staple":""}"><input type="checkbox" value="${esc(i)}" ${selected.has(i)?"checked":""}>${IPH[i] ? `<img class="cthumb" alt="" loading="lazy" src="${esc(photoSrc(IPH[i]))}" data-fb="${esc(IPH[i])}">` : ""}<span>${esc(L(i))}</span></label>`).join("")}</div>
+      <div class="chips">${shown.map(i => `<label class="chip ${STAPLES.has(i)?"staple":""}"><input type="checkbox" value="${esc(i)}" ${selected.has(i)?"checked":""}>${IPH[i] ? `<img class="cthumb" alt="" loading="lazy" src="${esc(IPH[i])}">` : ""}<span>${esc(L(i))}</span></label>`).join("")}</div>
     </details>`;
   }).join("");
   updateSelCount();
@@ -640,12 +603,12 @@ function badgesFor(r){
   return b.join("");
 }
 const picHtml = r => r.pic && window.ART && r.pic.every(n => ART[n]) ? `<div class="pic">${r.pic.map((n,i) => `<img class="${["h","g1","g2"][i]}" alt="" src="${ART[n].u}">`).join("")}</div>` : "";
-const NOTE_STYLES = [1, 2, 3, 4, 5, 6, 7];   // modelele de notițe folosite (note-N.webp)
 function note(x, sel, idx){
   const r = x.r, a = x.a, fav = favs.has(r.id);
   const match = !sel ? "" : (a.missing.length === 0 ? `<span class="b ok">✓ Ai tot ce îți trebuie</span>` : `<span class="b part">${a.have.length} din ${a.needed.length} ingrediente</span>`);
-  const photo = r.image ? `<img src="${esc(photoSrc(r.image))}" data-fb="${esc(r.image)}" alt="" loading="lazy">` : (picHtml(r) || emojiFor(r));
-  return `<article class="note s${NOTE_STYLES[idx % NOTE_STYLES.length]}" data-id="${r.id}" tabindex="0" role="button" aria-label="Deschide rețeta ${esc(RN(r))}">
+  const photo = r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : (picHtml(r) || emojiFor(r));
+  return `<article class="note n${idx % 6}" data-id="${r.id}" tabindex="0" role="button" aria-label="Deschide rețeta ${esc(RN(r))}">
+    <span class="tape"></span>
     <button class="fav" data-fav="${r.id}" aria-label="${fav ? "Scoate de la favorite" : "Adaugă la favorite (Premium)"}" aria-pressed="${fav}">${fav ? "★" : "☆"}</button>
     <div class="photo">${photo}</div>
     <h3>${esc(RN(r))}</h3>
@@ -655,42 +618,6 @@ function note(x, sel, idx){
     ${sel && a.missing.length ? `<div class="missing">Lipsesc: ${a.missing.slice(0,3).map(i => esc(L(i.keys[0]))).join(", ")}${a.missing.length>3 ? "…" : ""}</div>` : ""}
   </article>`;
 }
-
-/* notițe-spațiu pentru cei fără Premium (doar imaginea notiței + textul din mijloc) */
-const PH_TEXTS = [
-  ["Încearcă versiunea Premium!", "Try our Premium version!", "Deblochează toate funcțiile Premium.", "Unlock all Premium features."],
-  ["Vezi valorile nutriționale complete ★", "See the full nutrition values ★", "Valorile nutriționale și înlocuitorii sunt funcții Premium.", "Nutritional values and substitutes are Premium features."],
-  ["Îți lipsește un ingredient? Îți găsim noi un înlocuitor!", "Missing an ingredient? We'll find you a swap!", "Valorile nutriționale și înlocuitorii sunt funcții Premium.", "Nutritional values and substitutes are Premium features."],
-  ["Salvează-ți rețetele favorite ☆", "Save your favourite recipes ☆", "Salvarea rețetelor favorite este o funcție Premium.", "Saving favourite recipes is a Premium feature."],
-  ["Căutări nelimitate, fără reclame!", "Unlimited searches, no ads!", "Deblochează toate funcțiile Premium.", "Unlock all Premium features."],
-  ["Sugestii potrivite dietei tale ✨", "Suggestions that fit your diet ✨", "Sugestiile pentru dieta ta sunt o funcție Premium.", "Suggestions for your diet are a Premium feature."]
-];
-function phHtml(m){
-  const k = m % PH_TEXTS.length, t = PH_TEXTS[k];
-  return `<button type="button" class="note ph s${NOTE_STYLES[(m * 2 + 3) % NOTE_STYLES.length]}" data-unlock="${esc(TT(t[2], t[3]))}"><span>${esc(TT(t[0], t[1]))}</span></button>`;
-}
-// câte coloane are acum grila de rețete
-function gridCols(){
-  const el = $("#results"); const g = el ? getComputedStyle(el).gridTemplateColumns : "";
-  return Math.max(1, g && g !== "none" ? g.split(" ").length : 1);
-}
-// notițele Premium + reclama se împrăștie: fiecare nouă apare pe alt rând și în altă coloană
-function withSpecials(cells){
-  if(isPremium) return cells;
-  const cols = gridCols(), first = Math.max(1, Math.ceil(3 / cols)), step = Math.max(2, Math.ceil(6 / cols));
-  const ad = adCardHtml(), specials = [];
-  let m = 0; for(let k = 0; k < 8; k++){ specials.push(k === 1 && ad ? ad : phHtml(m++)); }
-  const out = cells.slice();
-  for(let k = 0; k < specials.length; k++){
-    const slot = (first + step * k) * cols + ((k * 5 + 1) % cols);
-    if(slot >= out.length) break;
-    out.splice(slot, 0, specials[k]);
-  }
-  lastCols = cols;
-  return out;
-}
-let lastCols = 0, rzTimer = 0;
-window.addEventListener("resize", () => { clearTimeout(rzTimer); rzTimer = setTimeout(() => { const r = $("#results"); if(r && r.children.length && gridCols() !== lastCols) render(); }, 250); });
 
 function render(){
   // taburi + conținut
@@ -708,7 +635,7 @@ function render(){
         const arr = by[c]; const start = dayShift % arr.length; const pick = arr.slice(start).concat(arr.slice(0, start)).slice(0, 4);
         return `<h3 class="group-title">${COURSE_EMO[c] || ""} ${esc(L(c))}</h3>` + pick.map((x,i) => note(x, sel, i)).join("");
       }).join("");
-    } else html = withSpecials(list.map((x,i) => note(x, sel, i))).join("");
+    } else html = list.map((x,i) => note(x, sel, i) + (i === 5 ? adCardHtml() : "")).join("");
   }
   $("#results").innerHTML = html;
   $("#resultCount").textContent = !locked && count ? (LANG === "en" ? `${count} recipe${count===1?"":"s"}` : `${count} rețet${count===1?"ă":"e"}`) + (tab==="sug" && !hasSel() ? " (câteva idei din fiecare fel de mâncare)" : "") : "";
@@ -794,7 +721,7 @@ function drawSheet(){
   $("#sheet").innerHTML = `<button class="x" data-close aria-label="Închide">✕</button>
     <h2>${emojiFor(r)} ${esc(RN(r))}</h2>
     <div class="sub">⏱ ${esc(L(r.time))} · ${esc(L(r.course))} · ${esc(L(r.cuisine))}</div>
-    ${r.image ? `<div class="frame"><img class="hero" src="${esc(photoSrc(r.image))}" data-fb="${esc(r.image)}" alt="${esc(RN(r))}"></div>` : (picHtml(r) ? `<div class="frame">${picHtml(r).replace('class="pic"', 'class="pic hero"')}</div>` : "")}
+    ${r.image ? `<img class="hero" src="${esc(r.image)}" alt="${esc(RN(r))}">` : (picHtml(r) ? picHtml(r).replace('class="pic"', 'class="pic hero"') : "")}
     <div class="actions">
       <button class="btn green" data-cook="start">👩‍🍳 Mod gătit pas cu pas</button>
       <button class="btn ghost" data-fav="${r.id}">${fav ? "★ Salvată" : "☆ Salvează (Premium)"}</button>
@@ -851,9 +778,9 @@ function adCardHtml(){
   if(isPremium) return "";
   const c = ADS && ADS.enabled && ADS.card;
   if(!c && !adDemo()) return "";
-  if(!c) return `<aside class="adnote s6"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
-  const inner = `<span class="ad-label">Publicitate</span>${c.image ? `<img src="${esc(photoSrc(c.image))}" data-fb="${esc(c.image)}" alt="${esc(c.title||"")}" loading="lazy">` : ""}${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}`;
-  return c.link ? `<a class="adnote s6" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote s6">${inner}</aside>`;
+  if(!c) return `<aside class="adnote"><span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div></aside>`;
+  const inner = `<span class="ad-label">Publicitate</span>${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title||"")}" loading="lazy">` : ""}${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}`;
+  return c.link ? `<a class="adnote" href="${esc(c.link)}" target="_blank" rel="sponsored noopener">${inner}</a>` : `<aside class="adnote">${inner}</aside>`;
 }
 function renderAds(){
   const el = $("#adBanner"); if(!el) return;
@@ -862,7 +789,7 @@ function renderAds(){
   el.hidden = false;
   if(!b){ el.innerHTML = `<span class="ad-label">Publicitate</span><div class="ad-demo">Spațiu reclamă</div>`; return; }
   if(b.html){ setHtmlRun(el, `<span class="ad-label">Publicitate</span>` + b.html); return; }
-  const img = b.image ? `<img src="${esc(photoSrc(b.image))}" data-fb="${esc(b.image)}" alt="${esc(b.title||"")}">` : `<b>${esc(b.title||"")}</b>`;
+  const img = b.image ? `<img src="${esc(b.image)}" alt="${esc(b.title||"")}">` : `<b>${esc(b.title||"")}</b>`;
   el.innerHTML = `<span class="ad-label">Publicitate</span>${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="sponsored noopener">${img}</a>` : img}`;
 }
 
