@@ -44,7 +44,7 @@
 
   /* ---------- clipboard ---------- */
   .clipboard{position:relative;margin-top:100px}
-  .chin{position:absolute;right:6px;top:auto;bottom:calc(100% - 85px);width:145px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
+  .chin{position:absolute;right:6px;top:auto;bottom:calc(100% - 46px);width:124px;z-index:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:none}
   /* tabla: imagine cu rame întinse (clema rămâne nedeformată) */
   .cb-board{position:relative;z-index:2;background:none;border-radius:0;padding:134px 32px 59px 30px;box-shadow:none}
   .cb-board::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-style:solid;border-color:transparent;border-width:134px 32px 59px 30px;
@@ -262,6 +262,33 @@
   .ad-banner img{max-width:100%;height:auto;border-radius:8px;display:block;margin:4px auto 0;max-height:90px;object-fit:contain}
   .ad-banner a{color:var(--ink)}
   .ad-demo{display:flex;align-items:center;justify-content:center;min-height:70px;border:2px dashed var(--ink-soft);border-radius:8px;color:var(--ink-soft);font-weight:700}
+  /* ===== Cămara mea (Premium): ingrediente cu dată de expirare ===== */
+  .pdot{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 5px;border-radius:999px;background:var(--danger);color:#fff;font-size:.75rem;font-weight:800;text-align:center;margin-left:4px;vertical-align:middle}
+  .pantry-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff1d6;border-color:var(--orange)}
+  .pantry-banner span.txt{flex:1;min-width:200px}
+  .btn.sm{padding:5px 14px;font-size:.85rem}
+  .pform{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pform .search{flex:1 1 170px;min-width:0;width:auto}
+  .pform input[type=date]{flex:0 1 180px}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+  .chip-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .chip-btn:hover{border-color:var(--green)}
+  .pwarn{background:#fff1d6;border:2px dashed var(--orange);border-radius:12px;padding:9px 14px;margin-top:14px;font-weight:600}
+  .plist{list-style:none;padding:0;margin:0}
+  .pitem{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#fff;border:2px solid var(--line);border-left-width:8px;margin-bottom:6px}
+  .pitem.bad{border-left-color:var(--danger)} .pitem.soon{border-left-color:var(--orange)} .pitem.week{border-left-color:#e0b43a} .pitem.ok{border-left-color:var(--green)}
+  .pname{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .pname small{color:var(--ink-soft);font-weight:600}
+  .pideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .pidea{display:flex;gap:10px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;align-items:flex-start}
+  .pidea:hover{border-color:var(--green)}
+  .pidea .pth{flex:none;width:68px;height:68px;border-radius:10px;background:#fff8e4;display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden}
+  .pidea .pth img{width:100%;height:100%;object-fit:cover}
+  .pidea b{display:block;line-height:1.2}
+  .pidea small{display:block;color:var(--ink-soft);font-weight:600;margin-top:2px}
+  .pidea .miss{color:var(--danger)} .pidea .okk{color:var(--ok);font-weight:700}
+  .puse{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:700;margin:4px 4px 0 0;background:#e9f3d8;border:1.5px solid var(--green)}
+  .puse.bad,.puse.soon{background:#ffe3cf;border-color:var(--orange)}
 </style>
 </head>
 <body>
@@ -356,9 +383,11 @@
         <button class="tog" data-flag="vegetarian" aria-pressed="false">🥕 Vegetariană</button>
         <button class="tog" data-flag="glutenFree" aria-pressed="false">Fără gluten</button>
         <button class="tog" data-flag="lactoseFree" aria-pressed="false">Fără lactoză</button>
-        <button class="tog" id="profileBtn" type="button" style="margin-left:auto">⚙ Profilul meu (Premium)</button>
+        <button class="tog" id="pantryBtn" type="button" style="margin-left:auto">🧺 Cămara mea (Premium)</button>
+        <button class="tog" id="profileBtn" type="button">⚙ Profilul meu (Premium)</button>
       </div>
       <div class="banner" id="profileBanner" hidden></div>
+      <div class="banner pantry-banner" id="pantryBanner" hidden></div>
     </div>
     <p class="meta-line" id="resultCount"></p>
     <p class="banner" id="pendingHint" hidden>👆 Ai ales ingrediente. Apasă „Găsește rețete” (în clipboard) ca să vezi ce poți găti.</p>
@@ -393,6 +422,7 @@
       <li><b>Salvează rețetele favorite</b></li>
       <li><b>Sugestii</b> de rețete potrivite dietei tale</li>
       <li><b>Evită anumite ingrediente</b> și alergeni</li>
+      <li><b>Cămara mea</b> – ingrediente cu dată de expirare și rețete care le folosesc, ca să nu arunci mâncare</li>
       <li><b>Căutări nelimitate</b> cu ingrediente, fără reclame</li>
     </ul>
     <p style="margin:14px 0"><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none" hidden>Cumpără Premium</a></p>
@@ -421,6 +451,9 @@
     <div class="actions"><button class="btn" data-close>Gata</button><button class="btn ghost" id="profileReset" type="button">Resetează</button></div>
   </div>
 </dialog>
+
+<!-- ======== Cămara mea (Premium) ======== -->
+<dialog id="pantryDlg"><div class="sheet" id="pantrySheet"></div></dialog>
 
 <!-- ======== Masa mea ======== -->
 <dialog id="mealDlg"><div class="sheet small" id="mealSheet"></div></dialog>
@@ -892,6 +925,7 @@ function stopPremium(){ isPremium = false; activeSel = new Set(); try{ localStor
 function updatePremiumUi(){
   const b = $("#premiumBtn"); b.classList.toggle("on", isPremium); b.textContent = isPremium ? "★ Premium activ" : "★ Premium";
   const m = $("#mealBtn"); m.hidden = !(isPremium && meal.length); m.textContent = `🍽 Masa mea (${meal.length})`;
+  updatePantryUi();
 }
 function drawAccount(){
   const inf = load("pinfo", {}) || {}, login = abs(NAV_LINKS.login);
@@ -919,6 +953,147 @@ $("#unlockForm").addEventListener("submit", async e => {
 });
 $("#profileBtn").onclick = () => { if(!isPremium) return openUnlock("Profilul de dietă, alergenii și ingredientele evitate sunt funcții Premium."); drawProfile(); $("#profileDlg").showModal(); };
 $("#mealBtn").onclick = () => { drawMeal(); $("#mealDlg").showModal(); };
+
+/* =====================  CĂMARA MEA (Premium): ingrediente cu dată de expirare  ===================== */
+// Fiecare ingredient are o dată până la care îl poți folosi. Te anunțăm pe site (buton + mesaj) și îți arătăm rețete care îl folosesc.
+// Datele se țin pe acest dispozitiv (localStorage). „Memento în calendar” exportă datele în calendarul telefonului.
+let pantry = load("pantry", []);                         // [{id, ing, date:"YYYY-MM-DD"}]
+const PANTRY_SOON = 3;                                   // „expiră curând” = în cel mult atâtea zile (poți schimba)
+const dateObj = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const daysLeft = s => Math.round((dateObj(s) - dateObj(todayStr())) / 86400000);
+const fmtDate = s => dateObj(s).toLocaleDateString(LANG === "en" ? "en-GB" : "ro-RO", {day: "numeric", month: "short"});
+function expText(n){
+  if(n < -1) return TT(`a expirat de ${-n} zile`, `expired ${-n} days ago`);
+  if(n === -1) return TT("a expirat ieri", "expired yesterday");
+  if(n === 0) return TT("expiră azi", "expires today");
+  if(n === 1) return TT("expiră mâine", "expires tomorrow");
+  return TT(`expiră în ${n} zile`, `expires in ${n} days`);
+}
+function shortExp(n){ return n < 0 ? TT("expirat", "expired") : n === 0 ? TT("azi", "today") : n === 1 ? TT("mâine", "tomorrow") : TT(`${n} zile`, `${n} days`); }
+const expClass = n => n < 0 ? "bad" : n <= PANTRY_SOON ? "soon" : n <= 7 ? "week" : "ok";
+const pantrySorted = () => [...pantry].sort((a, b) => a.date.localeCompare(b.date) || L(a.ing).localeCompare(L(b.ing), LANG));
+const pantryUrgent = () => pantrySorted().filter(p => daysLeft(p.date) <= PANTRY_SOON);
+function findIng(v){
+  const q = norm((v || "").trim()); if(!q) return null;
+  const all = CATEGORIES.flatMap(c => c[1]);
+  return all.find(i => norm(i) === q || norm(L(i)) === q) || all.find(i => norm(i).includes(q) || norm(L(i)).includes(q)) || null;
+}
+function savePantry(){ save("pantry", pantry); updatePantryUi(); if($("#pantryDlg").open) drawPantry(); }
+
+// Rețete care folosesc ce expiră primul (și cât mai puține ingrediente de cumpărat)
+function pantryIdeas(){
+  const items = pantrySorted(); if(!items.length) return {list: [], urgent: false};
+  let focus = items.filter(p => daysLeft(p.date) <= 7); const urgent = focus.length > 0; if(!urgent) focus = items;
+  const have = new Set(items.map(p => p.ing));
+  const w = n => n <= 0 ? 5 : n <= 1 ? 4 : n <= PANTRY_SOON ? 3 : n <= 7 ? 1.5 : 0.5;
+  const out = [];
+  for(const r of recipes){
+    if(!fitsProfile(r)) continue;
+    const uses = focus.filter(p => r.ingredients.some(i => !i.optional && i.keys.includes(p.ing)));
+    if(!uses.length) continue;
+    const needed = r.ingredients.filter(i => !i.optional && !i.keys.every(k => STAPLES.has(k)));
+    const missing = needed.filter(i => !i.keys.some(k => have.has(k)));
+    out.push({r, uses, missing, rank: uses.reduce((t, p) => t + w(daysLeft(p.date)), 0) - 0.8 * missing.length});
+  }
+  out.sort((a, b) => (b.rank - a.rank) || (a.missing.length - b.missing.length) || (a.r.id - b.r.id));
+  return {list: out.slice(0, 8), urgent};
+}
+function ideaHtml(x){
+  const r = x.r;
+  const th = r.image ? `<img src="${esc(photoSrc(r.image))}" data-fb="${esc(r.image)}" alt="" loading="lazy">` : esc(emojiFor(r));
+  const uses = x.uses.map(p => `<span class="puse ${expClass(daysLeft(p.date))}">${esc(L(p.ing))} · ${esc(shortExp(daysLeft(p.date)))}</span>`).join("");
+  const miss = x.missing.length
+    ? `<small class="miss">${TT("Îți mai lipsesc: ", "You still need: ")}${esc(x.missing.slice(0, 3).map(i => L(i.keys[0])).join(", "))}${x.missing.length > 3 ? "…" : ""}</small>`
+    : `<small class="okk">${TT("✓ Ai tot ce îți trebuie", "✓ You have everything you need")}</small>`;
+  return `<button type="button" class="pidea" data-popen="${r.id}"><span class="pth">${th}</span><span><b>${esc(RN(r))}</b><small>⏱ ${esc(r.time)}</small>${uses}${miss}</span></button>`;
+}
+function pantryItemHtml(p){
+  const n = daysLeft(p.date);
+  return `<li class="pitem ${expClass(n)}"><span class="pname"><b>${esc(L(p.ing))}</b><small>${esc(fmtDate(p.date))} · ${esc(expText(n))}</small></span><button type="button" class="btn ghost sm" data-pdel="${esc(p.id)}" title="${TT("Scoate din cămară", "Remove from pantry")}">✓ ${TT("Folosit", "Used")}</button></li>`;
+}
+function drawPantry(){
+  const items = pantrySorted(), urg = pantryUrgent(), ideas = pantryIdeas();
+  $("#pantrySheet").innerHTML = `<button class="x" data-close aria-label="Închide">✕</button>
+    <h2>🧺 ${TT("Cămara mea", "My pantry")}</h2>
+    <p class="sub">${TT("Adaugă ce ai în casă și data până la care poți folosi ingredientul. Îți arătăm rețete cu ce expiră primul, ca să nu arunci mâncare.", "Add what you have at home and the date you should use it by. We show recipes with whatever expires first, so nothing gets thrown away.")}</p>
+    <form id="pantryForm" class="pform" autocomplete="off">
+      <input id="pIng" class="search" list="allIng" required placeholder="${TT("Ingredient (ex: lapte, spanac…)", "Ingredient (e.g. milk, spinach…)")}" aria-label="${TT("Ingredient", "Ingredient")}">
+      <input id="pDate" class="search" type="date" required aria-label="${TT("Data expirării", "Expiry date")}">
+      <button class="btn green" type="submit">${TT("Adaugă", "Add")}</button>
+    </form>
+    <div class="presets"><span class="hint" style="margin:0 4px 0 0;align-self:center">${TT("Expiră în:", "Expires in:")}</span>${[[1, "1 zi", "1 day"], [3, "3 zile", "3 days"], [7, "o săptămână", "a week"], [14, "2 săptămâni", "2 weeks"], [30, "o lună", "a month"]].map(([d, ro, en]) => `<button type="button" class="chip-btn" data-ppreset="${d}">${TT(ro, en)}</button>`).join("")}</div>
+    <p class="err" id="pErr" role="alert"></p>
+    ${items.length ? `
+      ${urg.length ? `<div class="pwarn">⏰ ${TT("De folosit în curând:", "Use these soon:")} ${urg.map(p => `<b>${esc(L(p.ing))}</b> (${esc(shortExp(daysLeft(p.date)))})`).join(", ")}</div>` : ""}
+      <h3>${TT("Ce poți găti", "What you can cook")}</h3>
+      <p class="sub" style="margin:0 0 8px">${ideas.urgent ? TT("Rețete care folosesc ingredientele care expiră primele:", "Recipes that use the ingredients expiring first:") : TT("Nimic nu expiră în curând 🎉 Iată câteva idei cu ce ai în cămară:", "Nothing expires soon 🎉 Here are some ideas with what you have:")}</p>
+      <div class="pideas">${ideas.list.length ? ideas.list.map(ideaHtml).join("") : `<p class="hint">${TT("Nu am găsit încă rețete cu aceste ingrediente.", "We haven't found recipes with these ingredients yet.")}</p>`}</div>
+      <h3>${TT("Ingredientele mele", "My ingredients")} (${items.length})</h3>
+      <ul class="plist">${items.map(pantryItemHtml).join("")}</ul>
+      <div class="actions">
+        <button class="btn" id="pantrySearch" type="button">🔍 ${ideas.urgent ? TT("Caută rețete cu ce expiră curând", "Search recipes with what expires soon") : TT("Caută rețete cu ce am", "Search recipes with what I have")}</button>
+        <button class="btn ghost" id="pantryIcs" type="button">📅 ${TT("Memento în calendar", "Calendar reminders")}</button>
+      </div>
+      <p class="hint">${TT("Datele sunt salvate pe acest dispozitiv. „Memento în calendar” descarcă un fișier pe care îl deschizi în Google sau Apple Calendar – primești o notificare în ziua dinainte de expirare.", "Your list is saved on this device. “Calendar reminders” downloads a file you can open in Google or Apple Calendar – you get a notification the day before each item expires.")}</p>`
+    : `<p style="margin:18px 0">${TT("Cămara ta e goală. Adaugă primul ingredient mai sus 👆", "Your pantry is empty. Add your first ingredient above 👆")}</p>`}
+    <div class="actions"><button class="btn" data-close>${TT("Gata", "Done")}</button></div>`;
+}
+function icsEsc(t){ return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+function downloadIcs(){
+  const pad = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const ev = pantrySorted().filter(p => daysLeft(p.date) >= 0).map(p => {
+    const d = dateObj(p.date), nx = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    const title = TT("Folosește azi: ", "Use up today: ") + L(p.ing);
+    return ["BEGIN:VEVENT", "UID:" + p.id + "@ecolicious", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(nx),
+      "SUMMARY:" + icsEsc(title), "DESCRIPTION:" + icsEsc(TT("Ecolicious – deschide rețete cu acest ingredient.", "Ecolicious – open recipes with this ingredient.")),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(TT("Mâine expiră: ", "Expires tomorrow: ") + L(p.ing)), "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT"].join("\r\n");
+  });
+  if(!ev.length){ $("#pErr").textContent = TT("Nu ai ingrediente care încă nu au expirat.", "You have no ingredients that haven't expired yet."); return; }
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ecolicious//Pantry//RO", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type: "text/calendar;charset=utf-8"})); a.download = "ecolicious-memento.ics";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function applyPantrySelection(){
+  const items = pantrySorted(), soon = items.filter(p => daysLeft(p.date) <= 7);
+  selected = new Set((soon.length ? soon : items).map(p => p.ing)); save("sel", [...selected]); activeSel = new Set(selected);
+  $("#pantryDlg").close(); setTab("all"); buildIngredients($("#ingSearch").value); render();
+  document.getElementById("recipes")?.scrollIntoView({behavior: "smooth"});
+}
+function updatePantryUi(){
+  const b = $("#pantryBtn"); if(!b) return;
+  const urg = isPremium ? pantryUrgent() : [];
+  b.innerHTML = `🧺 ${TT("Cămara mea", "My pantry")}${isPremium ? "" : " (Premium)"}${urg.length ? ` <span class="pdot" title="${TT("Expiră curând", "Expiring soon")}">${urg.length}</span>` : ""}`;
+  const bn = $("#pantryBanner"), hidden = !urg.length || load("pantryDismiss", "") === todayStr();
+  if(hidden){ bn.hidden = true; bn.innerHTML = ""; return; }
+  const names = urg.slice(0, 4).map(p => `<b>${esc(L(p.ing))}</b> (${esc(shortExp(daysLeft(p.date)))})`).join(", ") + (urg.length > 4 ? "…" : "");
+  bn.hidden = false;
+  bn.innerHTML = `<span class="txt">⏰ ${TT("Expiră curând:", "Expiring soon:")} ${names}</span><button class="btn sm" type="button" id="pantryOpen">${TT("Vezi rețete", "See recipes")}</button><button class="btn ghost sm" type="button" id="pantryHide" title="${TT("Ascunde până mâine", "Hide until tomorrow")}" aria-label="${TT("Ascunde până mâine", "Hide until tomorrow")}">✕</button>`;
+}
+$("#pantryBtn").onclick = () => {
+  if(!isPremium) return openUnlock(TT("Cămara cu memento-uri de expirare este o funcție Premium.", "The pantry with expiry reminders is a Premium feature."));
+  drawPantry(); $("#pantryDlg").showModal();
+};
+$("#pantryDlg").addEventListener("submit", e => {
+  if(e.target.id !== "pantryForm") return; e.preventDefault();
+  const ing = findIng($("#pIng").value), date = $("#pDate").value;
+  if(!ing){ $("#pErr").textContent = TT("Alege un ingredient din listă (începe să scrii și apare lista).", "Pick an ingredient from the list (start typing and it appears)."); return; }
+  if(!date){ $("#pErr").textContent = TT("Alege data expirării.", "Pick the expiry date."); return; }
+  pantry.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ing, date});
+  savePantry(); $("#pIng")?.focus();
+});
+$("#pantryDlg").addEventListener("click", e => {
+  const pre = e.target.closest("[data-ppreset]");
+  if(pre){ const d = new Date(); d.setDate(d.getDate() + +pre.dataset.ppreset); $("#pDate").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return; }
+  const del = e.target.closest("[data-pdel]"); if(del){ pantry = pantry.filter(p => p.id !== del.dataset.pdel); savePantry(); return; }
+  const op = e.target.closest("[data-popen]"); if(op){ openRecipe(+op.dataset.popen); return; }
+  if(e.target.closest("#pantrySearch")) return applyPantrySelection();
+  if(e.target.closest("#pantryIcs")) return downloadIcs();
+});
+document.addEventListener("click", e => {
+  if(e.target.closest("#pantryOpen")){ drawPantry(); $("#pantryDlg").showModal(); }
+  else if(e.target.closest("#pantryHide")){ save("pantryDismiss", todayStr()); updatePantryUi(); }
+});
 
 /* =====================  EVENIMENTE GENERALE  ===================== */
 document.addEventListener("click", e => {
@@ -988,7 +1163,7 @@ const UI_EXACT = {
 "⚙ Profilul meu (Premium)":"⚙ My profile (Premium)","↓ Vezi rețetele":"↓ See recipes","Închide":"Close","Ecolicious – înapoi pe site":"Ecolicious – back to the site",
 "Deblochează toate funcțiile:":"Unlock all features:","Toate valorile nutriționale":"All nutritional values","Înlocuitori":"Substitutes","Salvează rețetele favorite":"Save your favourite recipes",
 "Sugestii":"Suggestions","Căutări nelimitate":"Unlimited searches","Evită anumite ingrediente":"Avoid certain ingredients","Cumpără Premium":"Buy Premium","Ai deja un cod de acces?":"Already have an access code?","Deblochează":"Unlock",
-"Profilul meu":"My profile","Dieta mea":"My diet","Alergeni de evitat":"Allergens to avoid","Ingrediente de evitat":"Ingredients to avoid","Adaugă":"Add","Gata":"Done","Resetează":"Reset",
+"Profilul meu":"My profile","🧺 Cămara mea (Premium)":"🧺 My pantry (Premium)","Cămara mea":"My pantry","Dieta mea":"My diet","Alergeni de evitat":"Allergens to avoid","Ingrediente de evitat":"Ingredients to avoid","Adaugă":"Add","Gata":"Done","Resetează":"Reset",
 "Ingrediente":"Ingredients","Ce conține":"What it contains","Alergeni:":"Allergens:","Lactoză:":"Lactose:","Gluten:":"Gluten:","Vegană:":"Vegan:","Vegetariană:":"Vegetarian:","Beneficii:":"Benefits:",
 "Mod de preparare, pas cu pas":"Method, step by step","Pregătire":"Preparation","Gata!":"Done!","Pregătește ingredientele":"Prepare the ingredients","🎉 Poftă bună!":"🎉 Enjoy your meal!",
 "← Înapoi":"← Back","Închide modul gătit":"Close cook mode","Începem →":"Let's start →","Următorul pas →":"Next step →","Ieși":"Exit","👩‍🍳 Mod gătit pas cu pas":"👩‍🍳 Step-by-step cook mode",
@@ -1007,7 +1182,7 @@ const UI_SUB = [
 ["Informațiile despre alergeni și etichetele alimentare sunt orientative – verifică mereu etichetele produselor folosite.","Allergen information and food labels are indicative – always check the labels of the products you use."],
 ["Valorile nutriționale (Premium) sunt estimări calculate din valori medii ale ingredientelor și nu înlocuiesc sfatul unui medic sau nutriționist.","Nutritional values (Premium) are estimates calculated from average ingredient values and do not replace the advice of a doctor or nutritionist."],
 [" ale mesei tale (calorii, proteine, carbohidrați, grăsimi, fibre, vitamine)"," of your meal (calories, protein, carbs, fat, fibre, vitamins)"],
-[" pentru ingredientele care îți lipsesc"," for ingredients you are missing"],[" de rețete potrivite dietei tale"," of recipes that fit your diet"],[" și alergeni"," and allergens"],
+[" pentru ingredientele care îți lipsesc"," for ingredients you are missing"],[" – ingrediente cu dată de expirare și rețete care le folosesc, ca să nu arunci mâncare"," – ingredients with expiry dates and recipes that use them, so nothing gets thrown away"],[" de rețete potrivite dietei tale"," of recipes that fit your diet"],[" și alergeni"," and allergens"],
 ["Rețetele care nu se potrivesc sunt ascunse automat, iar „Sugestii pentru tine” le folosește pe cele rămase.","Recipes that don't fit are hidden automatically, and “Suggestions for you” uses the rest."],
 ["Atinge un pas ca să-l bifezi când l-ai terminat.","Tap a step to tick it off when you've finished it."],
 ["Salvează-ți rețetele favorite și le găsești aici oricând.","Save your favourite recipes and find them here anytime."],["Primești sugestii de rețete potrivite dietei tale.","You get recipe suggestions that fit your diet."],
